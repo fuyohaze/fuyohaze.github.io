@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふよはぜ の作品一覧</title>
+<meta name="description" content="ふよはぜ（fuyohaze）が公開している、便利で少しニッチなツールの一覧。通話補助アプリ Micle、箱の仕切りジェネレーター boxcraft、声を式にするツールなど。">
+<meta name="theme-color" content="#e2552e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171c,#eceef1);--sub:light-dark(#555c66,#a4abb5);--line:light-dark(#e2e5ea,#2a2f36);--card:light-dark(#f7f8fa,#1a1d22);--acc:light-dark(#e2552e,#ff7a52);--icon:light-dark(#fde9e2,#3a2219)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:40px 16px}
+h1{font-size:40px;line-height:1.05;margin:0}
+.lead{color:var(--sub);margin:10px 0 0}
+#works{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:32px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.c svg{width:64px;height:64px;border-radius:14px;background:var(--icon);padding:10px;color:var(--acc)}
+.c h2{font-size:20px;margin:4px 0 0}
+.c p{margin:0;color:var(--sub);font-size:15px;flex:1}
+.tag{align-self:flex-start;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--icon);color:var(--acc)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.b:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.soon{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px dashed var(--line);color:var(--sub);font-size:14px}
+footer{margin-top:48px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>ふよはぜ</h1>
+<p class="lead">fuyohaze ／ 便利で少しニッチなツールを作って公開しています。</p>
+<div id="works"></div>
+<footer>© ふよはぜ（fuyohaze）</footer>
+</main>
+<script>
+{
+const icons={
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/><path d="M2 9v4M21 8v6"/></svg>',
+box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8M7.5 10v8M16.5 10v8"/></svg>',
+wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12c2-6 4-6 5 0s3 6 5 0 3-6 5 0 3 6 5 0"/><path d="M2 12c1.5-3 3-3 4 0s2.5 3 4 0" opacity=".5"/></svg>',
+radar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-4"/><circle cx="17" cy="16" r="1.4" fill="currentColor"/></svg>'};
+const works=[
+{n:'Micle（マイクル）',d:'通話・ゲーム・配信を補助するWindowsアプリ。モールス、ピアノ、ボイスチェンジ、ノイズキャンセルなど。',i:'mic',tag:'プレリリース版',url:'https://github.com/micleapp/micle-releases/releases',btn:'公開ページ'},
+{n:'boxcraft',d:'箱の仕切りをサイズを入れるだけで作れるジェネレーター。STLとG-codeで出力。',i:'box',url:'https://boxcraft-cvkm.onrender.com',btn:'公式サイト'},
+{n:'声を式にする',d:'録音した声を sin の足し算の式に分解。倍音の大きさや、式だけで作った音も聞ける。',i:'wave',url:'https://micleapp.github.io/koe-shiki/',btn:'公式サイト'},
+{n:'ゲームの音の位置アプリ（仮）',d:'ゲームの音の方向・遠さ・種類を解析して使えるようにするアプリ。',i:'radar',tag:'構想中'}];
+document.getElementById('works').innerHTML=works.map(w=>`<article class="c">${icons[w.i]}<h2>${w.n}</h2>${w.tag?`<span class="tag">${w.tag}</span>`:''}<p>${w.d}</p>${w.url?`<a class="b" href="${w.url}" target="_blank" rel="noopener">${w.btn} →</a>`:'<div class="soon">準備中</div>'}</article>`).join('');
+}
+</script>
+</body>
+</html>
